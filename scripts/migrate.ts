@@ -6,8 +6,9 @@ import { migrate } from 'drizzle-orm/node-postgres/migrator'
 import { Pool } from 'pg'
 
 import { REQUIRED_EXTENSIONS } from '../src/db/extensions'
+import { requireDatabaseUrl } from '../src/env.server.ts'
 
-const pool = new Pool({ connectionString: process.env.DATABASE_URL })
+const pool = new Pool({ connectionString: requireDatabaseUrl() })
 
 const db = drizzle({ client: pool })
 
