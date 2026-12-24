@@ -1,6 +1,4 @@
-import { createWriteStream } from 'node:fs'
 import { Readable } from 'node:stream'
-import { pipeline } from 'node:stream/promises'
 import type { ReadableStream as NodeWebReadableStream } from 'node:stream/web'
 import { createGunzip } from 'node:zlib'
 
@@ -32,17 +30,4 @@ export async function downloadStream(file: ImdbFile): Promise<Readable> {
 	}
 
 	return Readable.fromWeb(nodeWebStreamSchema.parse(body)).pipe(createGunzip())
-}
-
-/** Downloads and decompresses an IMDb dataset to a local file. */
-export async function download(file: ImdbFile, output: string): Promise<void> {
-	const uri = `${baseUri}/${file}`
-
-	try {
-		const source = await downloadStream(file)
-		await pipeline(source, createWriteStream(output))
-		console.log(`Download completed: ${output.toString()}`)
-	} catch (error) {
-		throw new Error(`Failed to download ${uri}`, { cause: error })
-	}
 }

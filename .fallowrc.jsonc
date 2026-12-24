@@ -1,18 +1,31 @@
 {
+	"entry": [
+		// Run by mise, not imported from app code.
+		"scripts/setup.ts",
+		"src/**/*.test.unit.ts",
+		// shadcn component library: reachable only from each other until an app
+		// route imports them
+		"src/components/ui/**",
+	],
 	"ignoreExports": [
+		// Server functions, exported next to the queries that call them.
+		{ "file": "src/lib/imdb/ratings.ts", "exports": ["getRatings"] },
+		{ "file": "src/lib/imdb/search.ts", "exports": ["getSearchResults"] },
 		{
-			"file": "src/components/ui/**",
-			"exports": ["*"],
+			"file": "src/lib/imdb/scraper/scrape-run.ts",
+			"exports": ["getLatestScrapeRun"],
 		},
 	],
-	// shadcn component library + its support files: reachable only from each
-	// other until an app route imports them
-	"ignorePatterns": ["src/components/ui/**", "src/hooks/use-mobile.ts"],
 	"ignoreDependencies": [
-		// only imported by the fallow-ignored shadcn ui components
-		"@base-ui/react",
-		"@remixicon/react",
-		"class-variance-authority",
-		"cmdk",
+		// Loaded by @aamini/config, which declares them as optional peers
+		"@rolldown/plugin-babel",
+		"@shadcn/lint",
+		"@tailwindcss/vite",
+		"@tanstack/devtools-vite",
+		"@testcontainers/postgresql",
+		"babel-plugin-react-compiler",
+		"nitro",
+		// Peer of react, which needs the same version
+		"react-dom",
 	],
 }

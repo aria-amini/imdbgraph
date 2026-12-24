@@ -35,9 +35,7 @@ for project in $projects; do
 		continue
 	fi
 	echo "Removing orphaned stack: $project ($dir)"
-	# down never creates networks, so the subnet value only satisfies
-	# docker-compose.yml interpolation for a project that is not ours.
-	if DOCKER_SUBNET=10.255.255.0/24 docker compose -p "$project" "${down_flags[@]}"; then
+	if docker compose -p "$project" "${down_flags[@]}"; then
 		removed=$((removed + 1))
 	else
 		echo "Failed to remove: $project" >&2
