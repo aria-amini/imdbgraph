@@ -1,30 +1,10 @@
 {
-	"entry": [
-		// Run by mise, not imported from app code.
-		"mise-tasks/*.ts",
-		"src/**/*.test.unit.ts",
-		// shadcn component library: reachable only from each other until an app
-		// route imports them
-		"src/components/ui/**",
-	],
-	"ignoreExports": [
-		// Server functions, exported next to the queries that call them.
-		{ "file": "src/lib/imdb/ratings.ts", "exports": ["getRatings"] },
-		{ "file": "src/lib/imdb/search.ts", "exports": ["getSearchResults"] },
-		{
-			"file": "src/lib/imdb/scraper/scrape-run.ts",
-			"exports": ["getLatestScrapeRun"],
-		},
-	],
-	"ignoreDependencies": [
-		// Loaded by @aamini/config, which declares them as optional peers
-		"@rolldown/plugin-babel",
-		"nitro",
-		// Peer of react, which needs the same version
-		"react-dom",
-		// mise-tasks/bootstrap.ts runs its `aamini` bin on dev machines only
-		"@aamini/config",
-	],
-	// Installed by mise
+	"entry": ["src/**/*.test.unit.ts"],
+	// Keep every part of a copied shadcn component.
+	"ignoreExports": [{ "file": "src/components/ui/**", "exports": ["*"] }],
+	// Installed by mise.
 	"ignoreBinaries": ["gum"],
+	// fallow skips tests by default, which hides copied test files. The higher
+	// floor allows repeated setup inside a test file.
+	"duplicates": { "ignoreDefaults": false, "tests": { "minLines": 20 } },
 }

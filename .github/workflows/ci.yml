@@ -21,6 +21,8 @@ jobs:
         with:
           cache: true
       - run: vp check
+      - run: vp run dead-code
+      - run: vp run dupes
       - run: vp test run --project unit
 
   test-db:

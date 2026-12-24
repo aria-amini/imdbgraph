@@ -36,3 +36,4 @@ the ratings data for all episodes of a TV show. More details in @PRODUCT.md
 - `vp run db:push` — apply the current schema
 - `vp run db:migrate` — run migrations
 - `vp run dead-code` — find unused exports with fallow
+- `vp run dupes` — find copied code with fallow

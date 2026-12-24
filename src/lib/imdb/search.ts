@@ -28,7 +28,7 @@ export async function searchShows(
 		.limit(limit)
 }
 
-export const getSearchResults = createServerFn()
+const getSearchResults = createServerFn()
 	.validator(z.object({ query: z.string().min(1) }))
 	.handler(({ data }) => searchShows(createDb(), data.query))
 

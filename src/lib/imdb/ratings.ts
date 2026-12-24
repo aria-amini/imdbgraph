@@ -50,7 +50,7 @@ export async function loadRatings(
 }
 
 /** Loads ratings for a show through the server-function boundary. */
-export const getRatings = createServerFn()
+const getRatings = createServerFn()
 	.validator(z.object({ showId: imdbIdSchema }))
 	.handler(({ data }) => loadRatings(createDb(), data.showId))
 
