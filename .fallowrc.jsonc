@@ -1,7 +1,7 @@
 {
 	"entry": [
 		// Run by mise, not imported from app code.
-		"scripts/setup.ts",
+		"mise-tasks/*.ts",
 		"src/**/*.test.unit.ts",
 		// shadcn component library: reachable only from each other until an app
 		// route imports them
@@ -19,13 +19,12 @@
 	"ignoreDependencies": [
 		// Loaded by @aamini/config, which declares them as optional peers
 		"@rolldown/plugin-babel",
-		"@shadcn/lint",
-		"@tailwindcss/vite",
-		"@tanstack/devtools-vite",
-		"@testcontainers/postgresql",
-		"babel-plugin-react-compiler",
 		"nitro",
 		// Peer of react, which needs the same version
 		"react-dom",
+		// mise-tasks/bootstrap.ts runs its `aamini` bin on dev machines only
+		"@aamini/config",
 	],
+	// Installed by mise
+	"ignoreBinaries": ["gum"],
 }
