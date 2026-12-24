@@ -5,14 +5,14 @@ import type { episode, show } from '@/db/tables'
 
 export const imdbIdSchema = z.string().regex(/^tt\d+$/)
 
-export type Show = InferSelectModel<typeof show>
+type Show = InferSelectModel<typeof show>
 
 export type Episode = Pick<
 	InferSelectModel<typeof episode>,
 	'episodeId' | 'title' | 'seasonNum' | 'episodeNum' | 'rating' | 'numVotes'
 >
 
-export type RatingsData = Record<number, Record<number, Episode>>
+type RatingsData = Record<number, Record<number, Episode>>
 
 export interface Ratings {
 	show: Show

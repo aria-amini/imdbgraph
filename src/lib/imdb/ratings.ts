@@ -67,7 +67,7 @@ export const ratingsQuery = (scrapeVersion: string, showId: string) =>
 export function usePreloadRatingsChunk() {
 	const router = useRouter()
 	useEffect(() => {
-		const route = router.looseRoutesById['/ratings/$id']
+		const route = router.routesById['/ratings/$id']
 
 		if (route) void router.loadRouteChunk(route)
 	}, [router])

@@ -42,10 +42,10 @@
 		"@rolldown/plugin-babel": "^0.2.3",
 		"@tanstack/react-pacer": "^0.23.0",
 		"@tanstack/react-query": "5.101.0",
-		"@tanstack/react-router": "1.170.18",
-		"@tanstack/react-start": "1.168.32",
-		"@tanstack/router-core": "1.171.15",
-		"@vitejs/plugin-react": "^6.0.2",
+		"@tanstack/react-router": "1.170.46",
+		"@tanstack/react-start": "1.169.7",
+		"@tanstack/router-core": "1.171.39",
+		"@vitejs/plugin-react": "^6.4.0",
 		"class-variance-authority": "^0.7.1",
 		"cmdk": "^1.1.1",
 		"cn": "^0.3.2",
@@ -57,13 +57,13 @@
 		"react": "^19.2.7",
 		"react-dom": "^19.2.7",
 		"recharts": "3.8.0",
-		"varlock": "^1.14.1",
-		"zod": "^4.4.3"
+		"varlock": "^1.26.0",
+		"zod": "^4.6.7"
 	},
 	"devDependencies": {
-		"@aamini/config": "0.2.0",
+		"@aamini/config": "0.2.3",
 		"@playwright/test": "^1.61.0",
-		"@shadcn/lint": "^0.2.0",
+		"@shadcn/lint": "^0.2.5",
 		"@tailwindcss/vite": "^4.3.1",
 		"@tanstack/devtools-vite": "0.8.0",
 		"@testcontainers/postgresql": "^12.0.3",
@@ -72,12 +72,12 @@
 		"@types/pg-copy-streams": "^1.2.5",
 		"@types/react": "^19.2.17",
 		"@types/react-dom": "^19.2.3",
-		"@varlock/vite-integration": "^1.4.0",
+		"@varlock/vite-integration": "^1.5.7",
 		"@vitest/browser-playwright": "catalog:",
 		"@vitest/ui": "catalog:",
 		"babel-plugin-react-compiler": "^1.0.0",
 		"drizzle-kit": "1.0.0-rc.4",
-		"fallow": "^3.6.0",
+		"fallow": "^3.59.1",
 		"msw": "^2.14.6",
 		"oxlint-plugin-eslint": "^1.73.0",
 		"tailwindcss": "^4.3.1",
@@ -90,5 +90,5 @@
 		"vitest": "catalog:",
 		"vitest-browser-react": "^2.2.0"
 	},
-	"packageManager": "pnpm@12.6.0+sha512.3ef68f951cb111ac204b4a5a16f0b2ddf0da56a96e0413e81d855d9f0b55ef926714709028e1cd00c405c2c5fb7b9e8ec4dc46777c805d0373c2f2ff00fd20ec"
+	"packageManager": "pnpm@12.30.1+sha512.d097715d3b7b03933428fe0674dbcebd8feba73d08a05d9e0280138846b4aefecf56d8bf809fca0cd7e7362f28e16cb5fdd5fcd9effd5b44269da9895d4ac7a9"
 }
