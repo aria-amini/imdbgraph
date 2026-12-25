@@ -9,11 +9,6 @@ import type { Theme } from '@/lib/theme'
 import { gameOfThronesRatings } from '@/mocks/data/game-of-thrones'
 import { Route as RatingsRoute } from '@/routes/ratings/$id'
 
-vi.mock('@/lib/imdb/ratings', async (importOriginal) => ({
-	...(await importOriginal<typeof import('@/lib/imdb/ratings')>()),
-	getRatings: async () => gameOfThronesRatings,
-}))
-
 async function renderRatings(theme: Theme = 'light') {
 	vi.spyOn(RatingsRoute, 'useLoaderData').mockReturnValue({
 		ratings: gameOfThronesRatings,

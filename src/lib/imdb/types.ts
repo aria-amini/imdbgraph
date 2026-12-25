@@ -5,14 +5,14 @@ import type { episode, show } from '@/db/tables'
 
 export const imdbIdSchema = z.string().regex(/^tt\d+$/)
 
-export type Show = InferSelectModel<typeof show>
+type Show = InferSelectModel<typeof show>
 
 export type Episode = Pick<
 	InferSelectModel<typeof episode>,
 	'episodeId' | 'title' | 'seasonNum' | 'episodeNum' | 'rating' | 'numVotes'
 >
 
-export type RatingsData = Record<number, Record<number, Episode>>
+type RatingsData = Record<number, Record<number, Episode>>
 
 export interface Ratings {
 	show: Show
@@ -46,7 +46,7 @@ const CELL_LIGHTNESS = 0.46
  * Maps an IMDb rating onto the hue scale used across the ratings visualizations
  * (red near 0 through green near 10).
  */
-export function ratingHue(rating: number): number {
+function ratingHue(rating: number): number {
 	const clampedRating = Math.max(0, Math.min(10, rating))
 
 	const upperStop =

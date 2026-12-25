@@ -10,15 +10,11 @@ export const Route = createFileRoute('/api/suggestions')({
 				const url = new URL(request.url)
 				const q = url.searchParams.get('q')
 
-				if (!q) {
-					console.error('Empty parameter')
-
-					return new Response(JSON.stringify([]))
-				}
+				if (!q) return Response.json([])
 
 				const shows = await suggestionsFor(createDb(), q)
 
-				return new Response(JSON.stringify(shows), {
+				return Response.json(shows, {
 					headers: {
 						'CDN-Cache-Control':
 							'public, s-maxage=86400, stale-while-revalidate=3600',

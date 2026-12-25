@@ -1,12 +1,5 @@
 import { setupWorker } from 'msw/browser'
-import {
-	afterEach,
-	beforeEach,
-	describe,
-	expect,
-	test as baseTest,
-	vi,
-} from 'vite-plus/test'
+import { describe, expect, test as baseTest, vi } from 'vite-plus/test'
 import { page } from 'vite-plus/test/browser'
 
 import handlers from '@/mocks/handlers'
@@ -61,13 +54,4 @@ const mobileTest = test.skipIf(!usesMobileLayout())
 
 const desktopTest = test.skipIf(usesMobileLayout())
 
-export {
-	afterEach,
-	beforeEach,
-	describe,
-	desktopTest,
-	expect,
-	mobileTest,
-	test,
-	vi,
-}
+export { describe, desktopTest, expect, mobileTest, test }

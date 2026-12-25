@@ -50,7 +50,7 @@ export async function loadRatings(
 }
 
 /** Loads ratings for a show through the server-function boundary. */
-export const getRatings = createServerFn()
+const getRatings = createServerFn()
 	.validator(z.object({ showId: imdbIdSchema }))
 	.handler(({ data }) => loadRatings(createDb(), data.showId))
 
@@ -67,7 +67,7 @@ export const ratingsQuery = (scrapeVersion: string, showId: string) =>
 export function usePreloadRatingsChunk() {
 	const router = useRouter()
 	useEffect(() => {
-		const route = router.looseRoutesById['/ratings/$id']
+		const route = router.routesById['/ratings/$id']
 
 		if (route) void router.loadRouteChunk(route)
 	}, [router])

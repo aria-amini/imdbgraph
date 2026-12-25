@@ -36,7 +36,7 @@ export interface ShowAiring {
  * Poster and airing metadata for one show. TVMaze's API response carries no
  * image dimensions, so width and height stay unknown until render.
  */
-export interface ShowEnrichment extends ShowAiring {
+interface ShowEnrichment extends ShowAiring {
 	posterUrl: string
 }
 

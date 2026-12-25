@@ -21,7 +21,7 @@ export async function latestScrapeRun(
 }
 
 /** Loads the latest scrape completion time through the server-function boundary. */
-export const getLatestScrapeRun = createServerFn().handler(() =>
+const getLatestScrapeRun = createServerFn().handler(() =>
 	latestScrapeRun(createDb()),
 )
 

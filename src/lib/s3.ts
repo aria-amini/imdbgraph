@@ -23,7 +23,7 @@ export interface StoredImage {
 	contentType: string | undefined
 }
 
-export interface StorageConfig {
+interface StorageConfig {
 	endpointUrl?: string
 	region?: string
 	bucketName?: string

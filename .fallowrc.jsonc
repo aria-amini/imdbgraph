@@ -1,18 +1,10 @@
 {
-	"ignoreExports": [
-		{
-			"file": "src/components/ui/**",
-			"exports": ["*"],
-		},
-	],
-	// shadcn component library + its support files: reachable only from each
-	// other until an app route imports them
-	"ignorePatterns": ["src/components/ui/**", "src/hooks/use-mobile.ts"],
-	"ignoreDependencies": [
-		// only imported by the fallow-ignored shadcn ui components
-		"@base-ui/react",
-		"@remixicon/react",
-		"class-variance-authority",
-		"cmdk",
-	],
+	"entry": ["src/**/*.test.unit.ts"],
+	// Keep every part of a copied shadcn component.
+	"ignoreExports": [{ "file": "src/components/ui/**", "exports": ["*"] }],
+	// Installed by mise.
+	"ignoreBinaries": ["gum"],
+	// fallow skips tests by default, which hides copied test files. The higher
+	// floor allows repeated setup inside a test file.
+	"duplicates": { "ignoreDefaults": false, "tests": { "minLines": 20 } },
 }

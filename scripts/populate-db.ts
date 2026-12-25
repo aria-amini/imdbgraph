@@ -4,14 +4,14 @@ import { Pool } from 'pg'
 
 import { update } from '@/lib/imdb/scraper'
 
-import { serverEnv as env } from '../src/env.server.ts'
+import { requireDatabaseUrl } from '../src/env.server.ts'
 
 const IF_EMPTY = process.argv.includes('--if-empty')
 
 const LOCK_KEY = 'imdbgraph:populate'
 
 const pool = new Pool({
-	connectionString: env.DATABASE_URL,
+	connectionString: requireDatabaseUrl(),
 })
 
 async function isPopulated(client: PoolClient): Promise<boolean> {
