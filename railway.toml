@@ -3,10 +3,12 @@ builder = "RAILPACK"
 buildCommand = "vp build"
 
 [deploy]
-preDeployCommand = "pnpm run db:migrate && pnpm run db:populate --if-empty"
+# `pnpm run` and `pnpm start` print each command to stderr, which Railway shows
+# as an error, so these call varlock directly.
+preDeployCommand = "pnpm exec varlock run -- tsx scripts/migrate.ts && pnpm exec varlock run -- tsx scripts/populate-db.ts --if-empty"
 runtime = "V2"
 numReplicas = 1
-startCommand = "pnpm start"
+startCommand = "pnpm exec varlock run -- node .output/server/index.mjs"
 healthcheckPath = "/"
 useLegacyStacker = false
 restartPolicyType = "ALWAYS"
