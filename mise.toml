@@ -1,9 +1,7 @@
-[plugins]
-vite-plus = "https://github.com/markmals/mise-vite-plus"
-
 [tools]
 node = "24"
-vite-plus = "latest"
+"npm:vite-plus" = "latest"
+pnpm = "12"
 jq = "latest"
 gum = "latest"
 

@@ -21,9 +21,6 @@ minimumReleaseAge: 1440
 minimumReleaseAgeExclude:
   - '@aamini/*'
 overrides:
+  'vite:peer': '*'
   vite@*: 'catalog:'
   vitest@*: 'catalog:'
-peerDependencyRules:
-  allowedVersions:
-    vite: '*'
-    vitest: '*'
