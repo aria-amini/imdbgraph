@@ -338,6 +338,9 @@ importers:
       oxlint-plugin-eslint:
         specifier: ^1.73.0
         version: 1.85.0
+      railway:
+        specifier: ^3.26.0
+        version: 3.26.0
       tailwindcss:
         specifier: ^4.3.1
         version: 4.3.3
@@ -997,6 +1000,11 @@ packages:
 
   '@fontsource-variable/source-code-pro@5.3.0':
     resolution: {integrity: sha512-CxzAbqtNrQ6EQXTb9ovRZIRiOhFPcBQhNKla58K5UV6IMoL/ROkWxXDSBOa/frIDLuV4B5PLHI4R1e9SWVinYg==}
+
+  '@graphql-typed-document-node/core@3.3.0':
+    resolution: {integrity: sha512-crK4T0JUWj6LdSnXeSRgjXk3oJ36YfeTkJSDDjCv/K7n6gW9Nb+hzfzMaaJLuR3rQNduQQY8LywKILaK0UmWVQ==}
+    peerDependencies:
+      graphql: ^0.8.0 || ^0.9.0 || ^0.10.0 || ^0.11.0 || ^0.12.0 || ^0.13.0 || ^14.0.0 || ^15.0.0 || ^16.0.0 || ^17.0.0
 
   '@grpc/grpc-js@1.14.5':
     resolution: {integrity: sha512-7VZM+SVdEcUUqSQeNI3zM8Qs/BhQKZndPo2h5VkYkAM8Iz0wJIa8mKV5ekQGqG8UUsnkQ0NMxIxwkIHYvj0qOw==}
@@ -4009,6 +4017,16 @@ packages:
   query-selector-shadow-dom@1.0.1:
     resolution: {integrity: sha512-lT5yCqEBgfoMYpf3F2xQRK7zEr1rhIIZuceDK6+xRkJQ4NMbHTwXqk4NkwDwQMNqXgG9r9fyHnzwNVs6zV5KRw==}
 
+  railway@3.26.0:
+    resolution: {integrity: sha512-LWDtwNAtTUtIy8yvMi7TS4bufppUvJ5fD3TTbxRd/mYjCNBfkeIKo9d9EYWwMq+IRIqR+TPCgnGKMBJ0rYAiLA==}
+    engines: {node: '>=22'}
+    hasBin: true
+    peerDependencies:
+      '@opentelemetry/api': ^1.9.0
+    peerDependenciesMeta:
+      '@opentelemetry/api':
+        optional: true
+
   react-dom@19.3.0:
     resolution: {integrity: sha512-JDk8dgif51OjFoDE70+OT9ICyYr+69HlmihNwp1+Nsfbna3t5sIiCa9ZJktDmQ4/1b/rn26hIAR2uYXDMr5r0Q==}
     peerDependencies:
@@ -5240,6 +5258,10 @@ snapshots:
   '@fontsource-variable/oxanium@5.3.0': {}
 
   '@fontsource-variable/source-code-pro@5.3.0': {}
+
+  '@graphql-typed-document-node/core@3.3.0(graphql@16.14.2)':
+    dependencies:
+      graphql: 16.14.2
 
   '@grpc/grpc-js@1.14.5':
     dependencies:
@@ -7725,6 +7747,11 @@ snapshots:
       once: 1.4.0
 
   query-selector-shadow-dom@1.0.1: {}
+
+  railway@3.26.0:
+    dependencies:
+      '@graphql-typed-document-node/core': 3.3.0(graphql@16.14.2)
+      graphql: 16.14.2
 
   react-dom@19.3.0(react@19.3.0):
     dependencies:

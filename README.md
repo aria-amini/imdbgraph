@@ -54,3 +54,16 @@ file sets `BASE_URL` to the workspace's Pitchfork proxy for local E2E tests.
 - **Railway** — hosting and Postgres
 - **Cloudflare** — DNS/CDN
 - **PostHog** — product analytics
+
+## Railway settings
+
+`.railway/railway.ts` defines the services, their build and deploy settings, and
+which variables exist. Railway doesn't read it on deploy, so merging a change is
+not enough; apply it from a checkout linked with `railway link`:
+
+```bash
+railway config plan   # preview; check that nothing is destroyed
+railway config apply
+```
+
+PR environments copy their settings from production.
