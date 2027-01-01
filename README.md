@@ -59,9 +59,9 @@ file sets `BASE_URL` to the workspace's Pitchfork proxy for local E2E tests.
 
 `.railway/railway.ts` defines the services, their build and deploy settings, and
 which variables exist. Railway doesn't read it on deploy, so merging a change is
-not enough. Apply it with the [Railway CLI](https://docs.railway.com/cli), which
-the `railway` npm package doesn't include, after `railway login` and
-`railway link`:
+not enough. Apply it with the [Railway CLI](https://docs.railway.com/cli)
+(5.42.1 or later), which the `railway` npm package doesn't include, after
+`railway login` and `railway link`:
 
 ```bash
 railway config plan   # preview; check that nothing is destroyed
